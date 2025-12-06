@@ -1,100 +1,83 @@
-# 🔑 iPasscoder: The Ultimate iOS Security Vault
+# 🔐 iPasscoder - Secure Password Manager & Authenticator
 
-iPasscoder is a powerful, modern, and privacy-focused iOS application built with **SwiftUI**, designed to secure your entire digital life. It combines a state-of-the-art password generator, a biometrically locked vault, a seamless Two-Factor Authentication (2FA) tool, and a proactive security auditing system.
+![Platform](https://img.shields.io/badge/Platform-iOS_17.0+-blue.svg)
+![Swift](https://img.shields.io/badge/Swift-5.0-orange.svg)
+![UI](https://img.shields.io/badge/UI-SwiftUI-purple.svg)
+![Security](https://img.shields.io/badge/Security-CryptoKit%20%7C%20Keychain-green.svg)
 
----
-
-## ✨ Features at a Glance
-
-| Feature Category | Icon | Feature | Description |
-| :--- | :---: | :--- | :--- |
-| **FREE** | 🔐 | **Secure Vault** | Biometric protection (Face ID/Touch ID) for all saved credentials. |
-| **FREE** | 💪 | **Strong Passcodes** | Generate unbreakable, customizable passcodes instantly. |
-| **PREMIUM** | 🛡️ | **Security Audit** | Proactively checks your vault for weak, reused, or leaked passcodes. |
-| **PREMIUM** | 📱 | **2FA Authenticator** | Scan QR codes to manage all your TOTP accounts securely. |
-| **PREMIUM** | ☁️ | **Encrypted Backup** | Securely export and import your entire vault using AES-GCM encryption. |
+**iPasscoder** is a state-of-the-art, privacy-focused iOS application designed to secure your digital identity. It combines a military-grade password vault, a robust 2FA authenticator, and proactive security auditing into a single, intuitive interface built entirely with **SwiftUI**.
 
 ---
 
-## 🔒 Comprehensive Security & Vault Management
+## ✨ Key Features
 
-iPasscoder uses a **multi-layered security approach**, ensuring your sensitive data remains protected exclusively on your device.
+### 🛡️ Secure Vault
+* **Biometric Locking:** Protects your data using Face ID or Touch ID (`LocalAuthentication`).
+* **Keychain Storage:** All credentials are encrypted and stored securely in the iOS Keychain; data never leaves your device in plain text.
+* **Organization:** Search, sort by favorites/recent/alphabetical, and categorize your credentials.
+* **Smart Logos:** Automatically detects and displays icons for popular services (Google, Amazon, etc.).
 
-* **Biometric Locking:** The entire vault is protected by Face ID or Touch ID authentication, ensuring only you can access your saved secrets.
-* **Keychain Storage:** Passwords and 2FA secrets are persistently stored using **Apple's secure Keychain services** for maximum security.
-* **Password Generator:** Create highly complex, customizable passwords with options for length (up to 32 characters), symbols, and uppercase letters, guaranteeing minimum requirements are met.
-* **Smart Icon Matching:** Saved entries display intuitive icons (e.g., Apple, Google, GitHub, PayPal) for quick identification.
-* **Vault Tools:** Easily locate credentials with fast search and flexible sorting options (Favorites, A-Z, Z-A, Recently Added).
+### 🔑 Advanced Password Generator
+* **Customizable:** Generate passwords with adjustable length (up to 32 chars), symbols, and casing.
+* **Strength Analysis:** Real-time strength estimation using entropy logic (Very Weak to Very Strong).
+* **Guaranteed Complexity:** Algorithms ensure generated passwords meet specific character type requirements.
 
-## 🛡️ Proactive Security Audit (Premium)
+### 📱 2FA Authenticator (Premium)
+* **Native TOTP:** Generates Time-based One-Time Passwords directly on-device.
+* **QR Code Scanner:** Integrated camera scanner (`AVFoundation`) for quick setup via `otpauth://` URLs.
+* **Broad Support:** Supports SHA1, SHA256, and SHA512 algorithms with 6 or 8 digits.
+* **Visual Countdown:** Circular timer indicators for code expiration.
 
-Stay ahead of threats with iPasscoder's **Security Audit Tab**:
+### 🚨 Proactive Security Audit (Premium)
+* **Vault Health Score:** Calculates a security percentage based on your vault's hygiene.
+* **Leak Detection:** Checks passwords against known data breaches using the **Have I Been Pwned** API (via k-anonymity SHA-1 hashing) without exposing your actual password.
+* **Vulnerability Scanning:** Automatically flags weak, reused, or stale passwords.
 
-* **Vault Security Score:** Receive a percentile score reflecting the overall health of your vault.
-* **Leaked Passcode Detection:** Securely checks your passcodes against known compromised databases using the Have I Been Pwned API (via SHA-1) without ever transmitting your full password.
-* **Vulnerability Checks:** Automatically flags entries for critical risks: **Weak**, **Reused**, and **Old Passcodes** (unmodified for over one year).
-
-## 🔐 Built-in Two-Factor Authenticator (Premium)
-
-Integrate your time-based one-time passwords (TOTP) directly into your vault:
-
-* **Quick Setup:** Easily add new 2FA accounts by scanning a QR code (`otpauth://` URLs) with the built-in camera scanner.
-* **Full Algorithm Support:** Supports standard hashing algorithms, including **SHA1, SHA256, and SHA512**.
-* **Live Codes:** Displays a rotating 30-second passcode with a visual countdown timer for seamless login.
-
-## ☁️ Secure Data Management (Premium)
-
-* **Encrypted Export/Import:** Create secure, encrypted backup files of your entire vault, secured with a passphrase using **AES-GCM encryption** and **HKDF key derivation**, ensuring no one can access it without your secret key.
-
----
-
-## 🛠️ Technical Stack
-
-| Category | Details |
-| :--- | :--- |
-| **Language** | Swift |
-| **UI Framework** | SwiftUI |
-| **Platform** | iOS (Deployment Target: 17.6 minimum) |
-| **Security** | CryptoKit, LocalAuthentication, Apple Keychain Services. |
-| **Version** | 3.0.1 |
-| **Developer** | Youssef Keram |
+### ☁️ Secure Backup & Restore (Premium)
+* **Encrypted Export:** Export your entire vault to a JSON file encrypted with **AES-GCM**.
+* **Key Derivation:** Uses **HKDF<SHA256>** to derive encryption keys from a user-provided passphrase.
+* **Import:** Securely merge external backups into your current vault.
 
 ---
 
-## 🤝 Contribution
-For any issues, feature requests, or contributions, please feel free to contact the developer or open an issue on the repository.
+## 🏗️ Technical Architecture
+
+The app follows a clean **MVVM (Model-View-ViewModel)** architecture with a focus on modularity and security.
+
+### Core Frameworks
+* **SwiftUI:** Used for 100% of the UI, including complex interactions and animations.
+* **CryptoKit:** Powers all encryption operations (AES-GCM, SHA256) and TOTP generation (HMAC).
+* **Security Framework:** Manages low-level Keychain operations for persistent, secure storage.
+* **StoreKit 2:** Handles In-App Purchases, subscriptions, and trial eligibility.
+* **LocalAuthentication:** Manages biometric user verification.
+* **AVFoundation:** Powers the QR code scanning capabilities.
+
+### Security Mechanisms
+1.  **Jailbreak Detection:** The `SecurityManager` proactively checks for file system anomalies (e.g., Cydia, specific paths) to warn users on compromised devices.
+2.  **Zero-Knowledge:** Passwords are stored locally. The only network request made (Audit) uses a partial hash prefix, ensuring the server never sees the password.
+3.  **Obfuscation:** Premium status is stored in the Keychain using obfuscated keys to prevent tampering.
 
 ---
 
-## 🖼️ App Icon Preview
-The minimalist design reflects the app's focus on essential security.
+## 📂 Project Structure
 
----
-
-## 💰 Premium Subscription Model
-The app follows a modern subscription model for premium features, providing clear value options.
-
----
-
-## 🚀 Setup & Installation
-
-This project is configured for Xcode, targeting iOS devices.
-
-
-```bash
-# Clone the Repository:
-git clone [Your-Repo-URL]
-cd youssefkairum/ipasscoder-ios/iPasscoder-iOS
-
-# Open in Xcode:
-open iPasscoder.xcodeproj
-
-# Configure Signing:
-# Go to the iPasscoder target settings > Signing & Capabilities tab. 
-# Change the Bundle Identifier (youssefkairum.iPasscoder) and select a valid Development Team.
-
-# Run:
-# Select the iPasscoder scheme and build the project on a simulator or device.
-
-
-
+```text
+iPasscoder/
+├── Core_Generator/
+│   ├── PasswordGenerator.swift    // Logic for generating strong passwords
+│   ├── TOTPGenerator.swift        // Handling HMAC-based One-Time Passwords
+│   ├── OTPURLParser.swift         // Parsing otpauth:// URIs
+│   ├── KeychainHelper.swift       // CRUD operations for iOS Keychain
+│   └── PasswordStore.swift        // Main ViewModel managing Vault state
+├── Core_Misc/
+│   ├── SecurityManager.swift      // Jailbreak detection & premium status checks
+│   ├── SubscriptionManager.swift  // StoreKit 2 logic handling
+│   ├── PasswordStore+Export.swift // AES-GCM Encryption/Decryption logic
+│   └── FaceIDLockScreen.swift     // Biometric authentication view
+├── Views/
+│   ├── ContentView.swift          // Main TabView entry point
+│   ├── PasswordsView.swift        // Vault list UI
+│   ├── AuthenticatorView.swift    // 2FA list and scanner UI
+│   ├── GenerateView.swift         // Generator UI
+│   └── SecurityAuditView.swift    // Security dashboard UI
+└── Assets.xcassets                // App Icons (Light/Dark) and Colors
